@@ -65,9 +65,9 @@ jobs:
         # propagation race that this step exists to defeat).
         run: |
           VERSION="${TAG#v}"
-          # Allow ~5 min total. Attestation / signature propagation can
+          # Allow ~10 min total. Attestation / signature propagation can
           # trail the version record by 1-2 min on busy days.
-          ATTEMPTS=17
+          ATTEMPTS=30
           SLEEP=20
           for i in $(seq 1 $ATTEMPTS); do
             META=$(npm view "${PKG}@${VERSION}" --json 2>/dev/null || echo '{}')
