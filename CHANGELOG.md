@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.6](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.5...v0.3.6) (2026-12-02)
+
+
+### Changed
+
+* wait up to 10 min for npm in verify-release ([#140](https://github.com/klodr/eslint-plugin-security-mcp/issues/140)) ([4febbf8](https://github.com/klodr/eslint-plugin-security-mcp/commit/4febbf88bf11fc82bfa344cb87c2ac8a4adbeb42))
+
 ## [0.3.5](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.4...v0.3.5) (2026-12-02)
 
 
