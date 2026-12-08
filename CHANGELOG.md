@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.8](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.7...v0.3.8) (2026-12-08)
+
+
+### Changed
+
+* bump the github-actions group with 5 updates ([#146](https://github.com/klodr/eslint-plugin-security-mcp/issues/146)) ([06704a6](https://github.com/klodr/eslint-plugin-security-mcp/commit/06704a68e72b254d378b35c605f078aab6517feb))
+* **deps:** bump dev-dependencies (lockfile) ([#144](https://github.com/klodr/eslint-plugin-security-mcp/issues/144)) ([8861c2c](https://github.com/klodr/eslint-plugin-security-mcp/commit/8861c2c321d9976c6f393e64feeba4ff55f048dc))
+
 ## [0.3.7](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.6...v0.3.7) (2026-12-03)
 
 
