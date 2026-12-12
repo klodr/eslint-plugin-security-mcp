@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-security-mcp",
-  "version": "1.0.0",
+  "version": "3.0.10",
   "description": "ESLint rules to detect prompt-injection vectors in Model Context Protocol server code",
   "license": "Apache-2.0",
   "author": "klodr",
