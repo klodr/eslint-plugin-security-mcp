@@ -86,6 +86,24 @@ failing in CI.
 - **No `Co-Authored-By:` trailers.** This repo's maintainer does not
   use co-authorship attribution on AI-assisted commits.
 
+## Versioning
+
+- **SemVer 2.0.0.** Every deployment or release gets a new `vX.Y.Z`
+  tag chosen from the change (breaking = major, compatible addition =
+  minor, otherwise patch), recorded in `CHANGELOG.md`. Tags are never
+  moved or deleted: a fix is a new number. Agents must re-tag before
+  deploying.
+- **release-please creates the tags.** Never push a `v*` tag by hand
+  (a `v*` tag triggers the npm publish). When a specific number is
+  needed, the agent chooses it with a `Release-As: X.Y.Z` footer on
+  the last line of the squash-merge message.
+
+## Language
+
+All text written inside this repository — commit messages, PR titles
+and bodies, `CHANGELOG.md`, `README.md`, release notes, comments — is
+in English, because the repository commits in English.
+
 ## Pre-push gate (`.husky/pre-push`)
 
 For every new commit being pushed:

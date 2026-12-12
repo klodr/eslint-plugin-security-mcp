@@ -12,6 +12,18 @@ removed or renamed, a rule option removed or its default changed, a
 `recommended` config that changes a rule's severity or adds or removes a rule,
 or a higher minimum ESLint or Node.js version.
 
+Numbering corrected as of 3.0.10. The earlier version numbers (0.2.0 to
+1.0.0) are kept below as published; counting the releases by the rule
+above gives 3.0.10 for the current content, which is identical to 1.0.0.
+Two breaking releases were counted:
+
+- v0.2.0 groups three breaking changes into one major: Node 20 dropped
+  (`engines.node` `>=22.22.2`), ESLint 9 dropped (`peerDependencies.eslint`
+  `>=10.3.0`) and the config namespace renamed from `mcp-security/…` to
+  `security-mcp/…` with the package rename.
+- v0.3.0 is a major because Node 22 was dropped (`engines.node`
+  `>=24.18.1`).
+
 ## [1.0.0](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.9...v1.0.0) (2026-12-12)
 
 
