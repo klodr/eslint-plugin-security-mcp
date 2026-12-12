@@ -12,6 +12,18 @@ removed or renamed, a rule option removed or its default changed, a
 `recommended` config that changes a rule's severity or adds or removes a rule,
 or a higher minimum ESLint or Node.js version.
 
+## [1.0.0](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.9...v1.0.0) (2026-12-12)
+
+
+### Changed
+
+* **deps:** bump eslint ([#149](https://github.com/klodr/eslint-plugin-security-mcp/issues/149)) ([e335ad6](https://github.com/klodr/eslint-plugin-security-mcp/commit/e335ad6a316055ec752251feded42469ddd66169))
+
+
+### Documentation
+
+* apply SemVer 2.0.0 as of 1.0.0 ([#150](https://github.com/klodr/eslint-plugin-security-mcp/issues/150)) ([f3fe171](https://github.com/klodr/eslint-plugin-security-mcp/commit/f3fe17126d925100c1e12133199bb1677250b2a6))
+
 ## [0.3.9](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.8...v0.3.9) (2026-12-10)
 
 
