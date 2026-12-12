@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+SemVer 2.0.0 applies as of 1.0.0. For this ESLint plugin, a breaking change,
+which calls for a new major version, is a rule removed or renamed, a rule
+option removed, a `recommended` config that changes a rule's severity or
+enables a new rule, or a higher minimum ESLint or Node.js version. The full
+contract is in [docs/CONTINUITY.md](docs/CONTINUITY.md).
+
 ## [0.3.9](https://github.com/klodr/eslint-plugin-security-mcp/compare/v0.3.8...v0.3.9) (2026-12-10)
 
 

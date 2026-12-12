@@ -45,12 +45,12 @@ threat reports and user feedback.
 - New rule `no-shell-out-without-allowlist` — flag `child_process.exec`
   / `spawn` with non-literal first arg in MCP handlers.
 
-## v1.0.0 milestone
+## v1.0.0: contract locked
 
-Lock the plugin export contract per `CONTINUITY.md`. Targeted when
-the rule set covers what `klodr/*` MCPs and the broader public MCP
-ecosystem actually need (driven by issues filed on this repo and
-adoption metrics on npm).
+As of 1.0.0 the plugin export contract in `CONTINUITY.md` is locked
+under SemVer 2.0.0. The options and rules planned above ship in minor
+releases; anything that breaks the contract (for instance adding a
+rule to `recommended`) waits for a major release.
 
 ## Out of scope (will not happen here)
 
