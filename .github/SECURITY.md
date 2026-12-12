@@ -18,7 +18,7 @@ can be filed as public issues.
   ESLint AST. No file system access, no network access, no side effects
   beyond the ESLint reporter API.
 - **Zero runtime dependencies**: the package's `dependencies` field is
-  empty. The only `peerDependency` is `eslint >= 9.0.0`. Supply-chain
+  empty. The only `peerDependency` is `eslint >= 10.3.0`. Supply-chain
   surface is therefore limited to ESLint itself + Node's built-ins.
 - **Supply-chain integrity**: every release artifact is signed with
   Sigstore (`*.sigstore`) and ships an SLSA in-toto attestation

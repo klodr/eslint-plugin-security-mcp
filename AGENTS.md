@@ -138,8 +138,10 @@ eslint.config.mjs                       repo's own ESLint config
 1. Create `src/rules/<rule-name>.js` with the standard ESLint rule shape
    (`meta` + `create`). `meta.docs.url` must point to the README anchor
    for that rule.
-2. Wire it up in `src/index.js` under the exported `rules` map AND
-   under `plugin.configs.recommended.rules`.
+2. Wire it up in `src/index.js` under the exported `rules` map. Add
+   it to `plugin.configs.recommended.rules` only in a major release:
+   a rule added to `recommended` is a breaking change (see
+   `docs/CONTINUITY.md`).
 3. Add tests in `test/<rule-name>.test.mjs` using `RuleTester`.
    Cover both `valid` and `invalid`. Assert `messageId` on invalid.
 4. Document the rule in `README.md` under the **Rules** section.
