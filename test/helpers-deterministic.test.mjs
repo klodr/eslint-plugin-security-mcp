@@ -1,7 +1,7 @@
 /**
- * Copyright 2026 klodr
- * SPDX-License-Identifier: Apache-2.0
- */
+Copyright 2026 klodr
+SPDX-License-Identifier: Apache-2.0
+*/
 
 // Deterministic coverage tests for `no-encoded-prompt-injection.helpers.js`.
 //
@@ -21,6 +21,9 @@ import {
   previewOf,
   tryDecodeBase64AsText,
 } from "../src/rules/no-encoded-prompt-injection.helpers.js";
+
+const ZERO_WIDTH_SPACE = "\u{200B}";
+const GRINNING_FACE = "\u{1F600}";
 
 describe("helpers — deterministic tail-return coverage", () => {
   it("tryDecodeBase64AsText returns the decoded UTF-8 string for a valid base64 text input", () => {
@@ -124,10 +127,10 @@ describe("helpers — deterministic tail-return coverage", () => {
 
   it("codepointHex pads to four uppercase hex digits", () => {
     expect(codepointHex("A")).toBe("0041");
-    expect(codepointHex("\u200B")).toBe("200B");
+    expect(codepointHex(ZERO_WIDTH_SPACE)).toBe("200B");
   });
 
   it("codepointHex expands to six digits for supplementary characters", () => {
-    expect(codepointHex("\u{1F600}")).toBe("1F600");
+    expect(codepointHex(GRINNING_FACE)).toBe("1F600");
   });
 });

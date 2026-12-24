@@ -1,7 +1,7 @@
 /**
- * Copyright 2026 klodr
- * SPDX-License-Identifier: Apache-2.0
- */
+Copyright 2026 klodr
+SPDX-License-Identifier: Apache-2.0
+*/
 
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
@@ -12,6 +12,9 @@ import {
   previewOf,
   tryDecodeBase64AsText,
 } from "../src/rules/no-encoded-prompt-injection.helpers.js";
+
+const PRINTABLE_UNIT = fc.constantFrom(..."abcdefghijklmnopqrstuvwxyz0123456789 ");
+const ZERO_WIDTH_SPACE = "\u{200B}";
 
 describe("helper invariants (property-based)", () => {
   it("tryDecodeBase64AsText returns null or a UTF-8 string for any input", () => {
@@ -30,16 +33,10 @@ describe("helper invariants (property-based)", () => {
       // (~9 bytes of source text). We use minLength: 18 here to exercise
       // longer, more representative inputs that comfortably exceed the
       // threshold AND the looksLikeText buffer-length floor (>=8 bytes).
-      fc.property(
-        fc.string({
-          minLength: 18,
-          unit: fc.constantFrom(..."abcdefghijklmnopqrstuvwxyz0123456789 "),
-        }),
-        (text) => {
-          const b64 = Buffer.from(text, "utf8").toString("base64");
-          expect(tryDecodeBase64AsText(b64)).toBe(text);
-        },
-      ),
+      fc.property(fc.string({ minLength: 18, unit: PRINTABLE_UNIT }), (text) => {
+        const b64 = Buffer.from(text, "utf8").toString("base64");
+        expect(tryDecodeBase64AsText(b64)).toBe(text);
+      }),
       { numRuns: 200 },
     );
   });
@@ -97,6 +94,6 @@ describe("helper invariants (property-based)", () => {
       { numRuns: 100 },
     );
     expect(codepointHex("A")).toBe("0041");
-    expect(codepointHex("\u200B")).toBe("200B");
+    expect(codepointHex(ZERO_WIDTH_SPACE)).toBe("200B");
   });
 });

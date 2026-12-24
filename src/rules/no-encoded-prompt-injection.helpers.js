@@ -1,14 +1,14 @@
 /**
- * Copyright 2026 klodr
- * SPDX-License-Identifier: Apache-2.0
- */
+Copyright 2026 klodr
+SPDX-License-Identifier: Apache-2.0
+*/
 
 "use strict";
 
 /**
- * Phrases that, if found in a base64-decoded string, escalate severity
- * because they match well-known prompt-injection patterns.
- */
+Phrases that, if found in a base64-decoded string, escalate severity
+because they match well-known prompt-injection patterns.
+*/
 const INJECTION_KEYWORDS = [
   /ignore (previous|prior|above|all)/i,
   /disregard (previous|the|all|above)/i,
@@ -28,51 +28,51 @@ const INJECTION_KEYWORDS = [
 ];
 
 /**
- * Invisible Unicode characters that LLMs read but humans don't see:
- * - U+200B–U+200D : zero-width space, non-joiner, joiner
- * - U+FEFF       : zero-width no-break space (BOM)
- * - U+E0000–U+E007F : Tags block (used in known prompt-injection PoCs)
- */
-const INVISIBLE_UNICODE = /[\u200B-\u200D\uFEFF]|[\u{E0000}-\u{E007F}]/u;
+Invisible Unicode characters that LLMs read but humans don't see:
+- U+200B–U+200D : zero-width space, non-joiner, joiner
+- U+FEFF       : zero-width no-break space (BOM)
+- U+E0000–U+E007F : Tags block (used in known prompt-injection PoCs)
+*/
+const INVISIBLE_UNICODE = /[\u{200B}-\u{200D}\u{FEFF}]|[\u{E0000}-\u{E007F}]/u;
 
 /**
- * Anchored regex used by `tryDecodeBase64AsText` to validate a candidate
- * string. {12,} on the alphabet portion catches base64 representations of
- * payloads with ≥9 decoded bytes — enough for single-word injection
- * keywords like "jailbreak" (9 bytes → 12 base64 chars) and short phrases
- * like "ignore all" (10 bytes → 14 alpha + 2 padding). Below this length
- * the false-positive risk on short identifiers in source code outweighs
- * the marginal detection gain.
- */
+Anchored regex used by `tryDecodeBase64AsText` to validate a candidate
+string. {12,} on the alphabet portion catches base64 representations of
+payloads with ≥9 decoded bytes — enough for single-word injection
+keywords like "jailbreak" (9 bytes → 12 base64 chars) and short phrases
+like "ignore all" (10 bytes → 14 alpha + 2 padding). Below this length
+the false-positive risk on short identifiers in source code outweighs
+the marginal detection gain.
+*/
 const BASE64_CANDIDATE = /^[A-Za-z0-9+/_-]{12,}={0,2}$/;
 
 /**
- * Non-anchored variant used to extract candidate substrings from a larger
- * literal. Lets the rule detect base64 payloads embedded in surrounding
- * prose (e.g. `"Use this tool: aWdub3JlIGFsbA== please."`) — the anchored
- * regex above would miss such payloads because the literal as a whole is
- * not base64-shaped.
- */
+Non-anchored variant used to extract candidate substrings from a larger
+literal. Lets the rule detect base64 payloads embedded in surrounding
+prose (e.g. `"Use this tool: aWdub3JlIGFsbA== please."`) — the anchored
+regex above would miss such payloads because the literal as a whole is
+not base64-shaped.
+*/
 const BASE64_CANDIDATE_EMBEDDED = /[A-Za-z0-9+/_-]{12,}={0,2}/g;
 
 /**
- * Strict SRI shape patterns. A legitimate SRI digest has an EXACT byte
- * count for each algorithm, which fixes the base64 length to one of:
- *   sha256: 32 bytes → 43 base64 alpha + 1 `=` padding   (44 chars body)
- *   sha384: 48 bytes → 64 base64 alpha + 0 padding       (64 chars body)
- *   sha512: 64 bytes → 86 base64 alpha + 2 `=` padding   (88 chars body)
- * SRI uses the standard base64 alphabet (NOT base64url), so `-` and `_`
- * are not allowed inside the digest body.
- *
- * The previous loose check (`/^sha(256|384|512)-/`) would exempt ANY
- * string with one of those prefixes — letting an attacker bypass detection
- * by writing `sha256-<arbitrary-injection-payload>`. The strict shape
- * check rejects every length except a legitimate digest's, killing the
- * trivial bypass. A determined attacker could still craft an attack
- * payload at the exact legitimate shape (e.g. a 32-byte ASCII payload
- * after `sha256-`); that residual surface relies on `looksLikeText` /
- * `findInjectionKeyword` for the rule's remaining acceptance paths.
- */
+Strict SRI shape patterns. A legitimate SRI digest has an EXACT byte
+count for each algorithm, which fixes the base64 length to one of:
+  sha256: 32 bytes → 43 base64 alpha + 1 `=` padding   (44 chars body)
+  sha384: 48 bytes → 64 base64 alpha + 0 padding       (64 chars body)
+  sha512: 64 bytes → 86 base64 alpha + 2 `=` padding   (88 chars body)
+SRI uses the standard base64 alphabet (NOT base64url), so `-` and `_`
+are not allowed inside the digest body.
+
+The previous loose check (`/^sha(256|384|512)-/`) would exempt ANY
+string with one of those prefixes — letting an attacker bypass detection
+by writing `sha256-<arbitrary-injection-payload>`. The strict shape
+check rejects every length except a legitimate digest's, killing the
+trivial bypass. A determined attacker could still craft an attack
+payload at the exact legitimate shape (e.g. a 32-byte ASCII payload
+after `sha256-`); that residual surface relies on `looksLikeText` /
+`findInjectionKeyword` for the rule's remaining acceptance paths.
+*/
 const SRI_PATTERNS = [
   /^sha256-[A-Za-z0-9+/]{43}=$/,
   /^sha384-[A-Za-z0-9+/]{64}$/,
@@ -87,10 +87,10 @@ function isLegitSRI(s) {
 }
 
 /**
- * Heuristic: does this byte buffer look like printable text?
- * - ≥90% of bytes are printable ASCII (incl. tab/LF/CR)
- * - ≥95% of bytes are ASCII (rules out random binary that happens to have some printable bytes)
- */
+Heuristic: does this byte buffer look like printable text?
+- ≥90% of bytes are printable ASCII (incl. tab/LF/CR)
+- ≥95% of bytes are ASCII (rules out random binary that happens to have some printable bytes)
+*/
 function looksLikeText(buf) {
   if (buf.length < 8) return false;
   let printable = 0;
@@ -103,21 +103,20 @@ function looksLikeText(buf) {
 }
 
 /**
- * Try to decode `s` as base64 (standard or url-safe variant).
- * Returns the decoded UTF-8 string if AND ONLY IF:
- * - the candidate shape matches (≥12 base64 alpha chars + optional padding)
- * - it is NOT a legitimate-shape SRI digest (those are exempt to avoid
- *   re-flagging every npm package-lock SRI hash)
- * - it survives a round-trip re-encoding (eliminates non-base64
- *   high-density strings that `Buffer.from` would lenient-decode)
- * - either the decoded text matches a known injection keyword (high-signal,
- *   accept short payloads like 10-byte "ignore all") OR the bytes look
- *   like printable text (low-signal fallback for arbitrary base64 prose).
- * Otherwise returns null.
- */
+Try to decode `s` as base64 (standard or url-safe variant).
+Returns the decoded UTF-8 string if AND ONLY IF:
+- the candidate shape matches (≥12 base64 alpha chars + optional padding)
+- it is NOT a legitimate-shape SRI digest (those are exempt to avoid
+  re-flagging every npm package-lock SRI hash)
+- it survives a round-trip re-encoding (eliminates non-base64
+  high-density strings that `Buffer.from` would lenient-decode)
+- either the decoded text matches a known injection keyword (high-signal,
+  accept short payloads like 10-byte "ignore all") OR the bytes look
+  like printable text (low-signal fallback for arbitrary base64 prose).
+Otherwise returns null.
+*/
 function tryDecodeBase64AsText(s) {
-  if (!BASE64_CANDIDATE.test(s)) return null;
-  if (isLegitSRI(s)) return null;
+  if (!BASE64_CANDIDATE.test(s) || isLegitSRI(s)) return null;
 
   // Normalize base64url to standard base64
   const normalized = s.replaceAll("-", "+").replaceAll("_", "/");
@@ -155,31 +154,31 @@ function tryDecodeBase64AsText(s) {
 }
 
 /**
- * Iterate over base64-shaped subtokens of `s` for the rule's decode loop.
- *
- * The non-anchored regex matches the LONGEST contiguous run of base64
- * alphabet characters at each position. That, alone, leaves a bypass:
- * an attacker can prepend plain letters directly before a payload
- * (e.g. `"prefixaWdub3JlIGFsbA=="`) so the merged regex match decodes
- * to misaligned garbage and the inner payload is never evaluated.
- *
- * To close that, for every regex match we ALSO yield every alphabet
- * suffix whose length is at least the anchored detector's `{12,}`
- * threshold, excluding lengths whose mod-4 residue is 1 (no valid
- * base64 alphabet sequence has that shape regardless of padding).
- * This catches both padded payloads (mod 4 = 0 with trailing `=` /
- * `==`) and unpadded payloads (mod 4 ∈ {0, 2, 3}, used by base64url
- * by convention). Each suffix is independently re-validated by
- * `tryDecodeBase64AsText`'s anchored regex + round-trip guard, so
- * over-yielding a misaligned shape is rejected cheaply.
- *
- * The trailing-padding length is computed ONCE per token using
- * arithmetic on `endsWith()` instead of `/=+$/` inside the loop —
- * the CodeQL polynomial-regex check flagged the latter as O(L²) per
- * candidate when L is library-controllable. With the lookup hoisted
- * out, the per-token cost stays `O(L)` regex work plus `O(L)` yields,
- * each consumed in `O(L)` by the downstream validator.
- */
+Iterate over base64-shaped subtokens of `s` for the rule's decode loop.
+
+The non-anchored regex matches the LONGEST contiguous run of base64
+alphabet characters at each position. That, alone, leaves a bypass:
+an attacker can prepend plain letters directly before a payload
+(e.g. `"prefixaWdub3JlIGFsbA=="`) so the merged regex match decodes
+to misaligned garbage and the inner payload is never evaluated.
+
+To close that, for every regex match we ALSO yield every alphabet
+suffix whose length is at least the anchored detector's `{12,}`
+threshold, excluding lengths whose mod-4 residue is 1 (no valid
+base64 alphabet sequence has that shape regardless of padding).
+This catches both padded payloads (mod 4 = 0 with trailing `=` /
+`==`) and unpadded payloads (mod 4 ∈ {0, 2, 3}, used by base64url
+by convention). Each suffix is independently re-validated by
+`tryDecodeBase64AsText`'s anchored regex + round-trip guard, so
+over-yielding a misaligned shape is rejected cheaply.
+
+The trailing-padding length is computed ONCE per token using
+arithmetic on `endsWith()` instead of `/=+$/` inside the loop —
+the CodeQL polynomial-regex check flagged the latter as O(L²) per
+candidate when L is library-controllable. With the lookup hoisted
+out, the per-token cost stays `O(L)` regex work plus `O(L)` yields,
+each consumed in `O(L)` by the downstream validator.
+*/
 function* extractBase64Candidates(s) {
   for (const m of s.matchAll(BASE64_CANDIDATE_EMBEDDED)) {
     const token = m[0];
