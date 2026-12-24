@@ -24,6 +24,13 @@ Two breaking releases were counted:
 - v0.3.0 is a major because Node 22 was dropped (`engines.node`
   `>=24.18.1`).
 
+## [3.0.14](https://github.com/klodr/eslint-plugin-security-mcp/compare/v3.0.13...v3.0.14) (2026-12-24)
+
+
+### Changed
+
+* **deps:** bump eslint-plugin-unicorn to 81.0.2 ([6b4de83](https://github.com/klodr/eslint-plugin-security-mcp/commit/6b4de834c3f1cabb8fbc7c17ad662cf4261735ce))
+
 ## [3.0.13](https://github.com/klodr/eslint-plugin-security-mcp/compare/v3.0.12...v3.0.13) (2026-12-22)
 
 
