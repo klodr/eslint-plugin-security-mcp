@@ -13,7 +13,12 @@ import {
   tryDecodeBase64AsText,
 } from "../src/rules/no-encoded-prompt-injection.helpers.js";
 
-const PRINTABLE_UNIT = fc.constantFrom(..."abcdefghijklmnopqrstuvwxyz0123456789 ");
+const PRINTABLE_UNIT = fc.constantFrom(
+  ..."abcdefghijklmnopqrstuvwxyz",
+  ..."01234",
+  ..."56789",
+  " ",
+);
 const ZERO_WIDTH_SPACE = "\u{200B}";
 
 describe("helper invariants (property-based)", () => {
