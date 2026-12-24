@@ -1,7 +1,7 @@
 /**
- * Copyright 2026 klodr
- * SPDX-License-Identifier: Apache-2.0
- */
+Copyright 2026 klodr
+SPDX-License-Identifier: Apache-2.0
+*/
 
 import prettierConfig from "eslint-config-prettier";
 import unicorn from "eslint-plugin-unicorn";
@@ -16,7 +16,7 @@ export default [
   // arbitrated below). Pass 2 collects the abbreviations actually used
   // across klodr/* and produces a domain `allowList`; pass 3 re-enables
   // `prevent-abbreviations` with that allowList.
-  unicorn.configs["flat/recommended"],
+  unicorn.configs.recommended,
   {
     files: ["**/*.{js,mjs,cjs}"],
     rules: {
@@ -31,7 +31,7 @@ export default [
       // findings); blanket-enabling it before the allowList is sized
       // would force a manual `// eslint-disable-next-line` on every
       // `req` / `res` / `args` / `opts` / `ctx` / `err` etc.
-      "unicorn/prevent-abbreviations": "off",
+      "unicorn/name-replacements": "off",
       // `null` is intentional in the rule's helper module: the doc
       // contract on `tryDecodeBase64AsText` / `findInjectionKeyword`
       // is "returns string OR null on no-match". Returning `undefined`

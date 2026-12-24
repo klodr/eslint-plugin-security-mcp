@@ -1,7 +1,7 @@
 /**
- * Copyright 2026 klodr
- * SPDX-License-Identifier: Apache-2.0
- */
+Copyright 2026 klodr
+SPDX-License-Identifier: Apache-2.0
+*/
 
 "use strict";
 
@@ -14,7 +14,9 @@ const {
   codepointHex,
 } = require("./no-encoded-prompt-injection.helpers.js");
 
-/** @type {import('eslint').Rule.RuleModule} */
+/**
+@type {import('eslint').Rule.RuleModule}
+*/
 const rule = {
   meta: {
     type: "problem",
