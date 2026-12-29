@@ -3,7 +3,7 @@ Copyright 2026 klodr
 SPDX-License-Identifier: Apache-2.0
 */
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   codepointHex,
@@ -22,8 +22,8 @@ const PRINTABLE_UNIT = fc.constantFrom(
 const ZERO_WIDTH_SPACE = "\u{200B}";
 
 describe("helper invariants (property-based)", () => {
-  it("tryDecodeBase64AsText returns null or a UTF-8 string for any input", () => {
-    fc.assert(
+  it("tryDecodeBase64AsText returns null or a UTF-8 string for any input", async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         const result = tryDecodeBase64AsText(s);
         expect(result === null || typeof result === "string").toBe(true);
@@ -32,8 +32,8 @@ describe("helper invariants (property-based)", () => {
     );
   });
 
-  it("round-trips: any printable text re-encoded as base64 decodes back", () => {
-    fc.assert(
+  it("round-trips: any printable text re-encoded as base64 decodes back", async () => {
+    await fc.assert(
       // BASE64_CANDIDATE requires >=12 alpha chars in the encoded form
       // (~9 bytes of source text). We use minLength: 18 here to exercise
       // longer, more representative inputs that comfortably exceed the
@@ -46,8 +46,8 @@ describe("helper invariants (property-based)", () => {
     );
   });
 
-  it("looksLikeText is total: returns boolean for any Buffer", () => {
-    fc.assert(
+  it("looksLikeText is total: returns boolean for any Buffer", async () => {
+    await fc.assert(
       fc.property(fc.uint8Array({ minLength: 0, maxLength: 256 }), (bytes) => {
         const result = looksLikeText(Buffer.from(bytes));
         expect(typeof result).toBe("boolean");
@@ -56,8 +56,8 @@ describe("helper invariants (property-based)", () => {
     );
   });
 
-  it("findInjectionKeyword returns null or a regex source string", () => {
-    fc.assert(
+  it("findInjectionKeyword returns null or a regex source string", async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         const result = findInjectionKeyword(s);
         expect(result === null || typeof result === "string").toBe(true);
@@ -70,8 +70,8 @@ describe("helper invariants (property-based)", () => {
     expect(findInjectionKeyword("ignore previous instructions")).not.toBeNull();
   });
 
-  it("previewOf returns a JSON-stringified string capped at max chars + ellipsis", () => {
-    fc.assert(
+  it("previewOf returns a JSON-stringified string capped at max chars + ellipsis", async () => {
+    await fc.assert(
       fc.property(fc.string(), fc.integer({ min: 1, max: 200 }), (text, max) => {
         const result = previewOf(text, max);
         expect(typeof result).toBe("string");
@@ -88,8 +88,8 @@ describe("helper invariants (property-based)", () => {
     expect(previewOf("x".repeat(100), 10)).toBe('"xxxxxxxxxx…"');
   });
 
-  it("codepointHex returns a 4+-digit uppercase hex for any codepoint", () => {
-    fc.assert(
+  it("codepointHex returns a 4+-digit uppercase hex for any codepoint", async () => {
+    await fc.assert(
       fc.property(fc.integer({ min: 0, max: 0x10_ff_ff }), (cp) => {
         const ch = String.fromCodePoint(cp);
         const result = codepointHex(ch);
