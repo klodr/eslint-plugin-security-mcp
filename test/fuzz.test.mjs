@@ -3,7 +3,7 @@ Copyright 2026 klodr
 SPDX-License-Identifier: Apache-2.0
 */
 
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import {
   codepointHex,
