@@ -24,6 +24,13 @@ Two breaking releases were counted:
 - v0.3.0 is a major because Node 22 was dropped (`engines.node`
   `>=24.18.1`).
 
+## [3.0.17](https://github.com/klodr/eslint-plugin-security-mcp/compare/v3.0.16...v3.0.17) (2027-01-02)
+
+
+### Changed
+
+* **deps:** bump eslint-config-prettier to 10.3.0 ([#170](https://github.com/klodr/eslint-plugin-security-mcp/issues/170)) ([31a14bf](https://github.com/klodr/eslint-plugin-security-mcp/commit/31a14bfdeaea79bce5bf5a197fa8ae7d17cbc40b))
+
 ## [3.0.16](https://github.com/klodr/eslint-plugin-security-mcp/compare/v3.0.15...v3.0.16) (2026-12-31)
 
 
